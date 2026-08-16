@@ -158,6 +158,12 @@ where
         Value::Object(entity.marshal_properties()),
     );
 
+    let mut attributes = Map::new();
+    for (name, child) in entity.attributes() {
+        attributes.insert(name.to_string(), Value::String(child.id().to_string()));
+    }
+    obj.insert("attributes".to_string(), Value::Object(attributes));
+
     out.push(serde_json::to_string(&obj).expect("entity must be JSON serializable"));
     out
 }
