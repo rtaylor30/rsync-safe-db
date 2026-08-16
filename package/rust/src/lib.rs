@@ -41,11 +41,19 @@ pub mod serialize;
 mod unmarshal;
 
 pub use deserialize::deserialize;
-pub use entity::IsEntity;
+pub use entity::{IsEntity, ListAttribute, Relationship};
 pub use record::Record;
 pub use rsync_safe_db_macros::Entity;
-pub use serialize::serialize;
+pub use serialize::{collection_id, serialize};
 pub use unmarshal::Unmarshal;
+
+/// The reserved entity-type discriminator for reference-list collection-node records.
+///
+/// When an entity declares a `#[attribute] field: Vec<T>`, [`serialize`] emits a synthetic record
+/// with this type for the attribute's collection node. [`deserialize`] skips these records during
+/// enum dispatch (they have no concrete variant) but uses their id as the `PartOf` target to
+/// resolve list members.
+pub const ATTRIBUTE_LIST_TYPE: &str = "__attribute_list";
 
 pub use serde_json;
 pub use uuid;
