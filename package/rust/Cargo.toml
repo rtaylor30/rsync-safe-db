@@ -1,0 +1,9 @@
+[package]
+name = "rsync_safe_db"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.151"
+uuid = { version = "1.24.1", features = ["serde", "v7", "fast-rng", "std"] }
