@@ -156,9 +156,19 @@ checksum = "63b8176103e19a2643978565ca18b50549f6101881c443590420e4dc998a3c69"
 name = "rsync_safe_db"
 version = "0.1.0"
 dependencies = [
+ "rsync_safe_db_macros",
  "serde",
  "serde_json",
  "uuid",
+]
+
+[[package]]
+name = "rsync_safe_db_macros"
+version = "0.1.0"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
 ]
 
 [[package]]
